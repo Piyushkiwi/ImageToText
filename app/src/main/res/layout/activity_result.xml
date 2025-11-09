@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center_horizontal"
+    android:background="#F9FAFB"
+    tools:context=".ResultActivity">
+
+    <!-- Page Title -->
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Image Analysis Result"
+        android:textColor="#1E293B"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Image Preview Card -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        android:layout_marginBottom="20dp"
+        android:foreground="?attr/selectableItemBackground">
+
+        <ImageView
+            android:id="@+id/imageViewResult"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="Result Image" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- Scrollable Text Area for AI Description -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/rounded_bg"
+        android:padding="16dp"
+        android:scrollbars="vertical">
+
+        <TextView
+            android:id="@+id/textResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Analyzing image, please wait..."
+            android:textColor="#334155"
+            android:textSize="16sp"
+            android:lineSpacingExtra="4dp"
+            android:textStyle="normal" />
+    </ScrollView>
+
+    <!-- Share Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnShare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Share Description"
+        android:textSize="16sp"
+        android:textAllCaps="false"
+        app:cornerRadius="14dp"
+        app:icon="@drawable/ic_share"
+        app:iconTint="@android:color/white"
+        app:iconPadding="8dp"
+        style="@style/Widget.MaterialComponents.Button"
+        android:layout_marginTop="18dp" />
+
+    <!-- Footer Text -->
+    <TextView
+        android:id="@+id/footerText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Powered by Google Gemini Vision AI"
+        android:textColor="#94A3B8"
+        android:textSize="12sp"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="center_horizontal" />
+
+</LinearLayout>
